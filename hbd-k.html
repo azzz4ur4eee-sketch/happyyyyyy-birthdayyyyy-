@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy birthday, Krishty</title>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #dfe5ea; color: #1f2f57; min-height: 100vh;
+    font: 300 19px/32px Kalam, "Comic Sans MS", cursive;
+    display: grid; place-items: center; padding: 24px 14px;
+  }
+  main {
+    width: 100%; max-width: 440px; padding: 32px 26px 32px 44px;
+    background:
+      linear-gradient(90deg, transparent 30px, #e59a9a 30px 31px, transparent 31px),
+      repeating-linear-gradient(#fff 0 31px, #cfdbeb 31px 32px);
+    box-shadow: 0 2px 10px rgba(0,0,0,.15);
+  }
+  h1 { font-size: 30px; line-height: 32px; margin-bottom: 32px; }
+  p { margin-bottom: 32px; }
+  button {
+    display: block; margin: 0 auto; background: none; border: 0;
+    font: inherit; color: inherit; cursor: pointer; text-align: center;
+  }
+  .flame {
+    display: block; width: 14px; height: 22px; margin: 0 auto 2px;
+    background: #f5a623; border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  }
+  .candle {
+    display: block; width: 10px; height: 34px; margin: 0 auto;
+    background: repeating-linear-gradient(45deg, #d9606e 0 5px, #fff 5px 10px);
+  }
+  .cake {
+    display: block; width: 110px; height: 44px; margin: 0 auto 8px;
+    background: #e8c49a; border-top: 12px solid #f3a6b5; border-radius: 6px 6px 3px 3px;
+  }
+  .out .flame { visibility: hidden; }
+  [hidden] { display: none; }
+  section { margin-top: 32px; text-align: center; }
+  h2 { font-size: 22px; line-height: 32px; margin-bottom: 16px; }
+  .row { display: flex; justify-content: center; gap: 14px; margin-bottom: 16px; }
+  .row button { margin: 0; }
+  .balloon {
+    position: relative; width: 56px; height: 68px; margin-bottom: 52px !important; color: #1f2f57;
+    background: radial-gradient(ellipse 22% 28% at 32% 28%, rgba(255,255,255,.85), transparent 100%),
+      radial-gradient(circle at 38% 32%, var(--c) 40%, color-mix(in srgb, var(--c), #000 28%) 100%);
+    border-radius: 50% 50% 50% 50% / 45% 45% 55% 55%;
+    animation: sway 3s ease-in-out infinite alternate;
+  }
+  .balloon:nth-child(even) { animation-delay: -1.5s; }
+  .balloon::before {
+    content: ""; position: absolute; left: 50%; top: calc(100% - 2px); margin-left: -6px;
+    border: 6px solid transparent; border-top: 0;
+    border-bottom: 8px solid color-mix(in srgb, var(--c), #000 25%);
+  }
+  .balloon::after {
+    content: ""; position: absolute; left: 50%; top: calc(100% + 6px); width: 12px; height: 44px;
+    border-left: 1px solid #667; border-radius: 50%;
+  }
+  .balloon.popped { background: none; font-weight: 700; animation: none; }
+  .balloon.popped::before, .balloon.popped::after { display: none; }
+  @keyframes sway { from { transform: rotate(-5deg); } to { transform: rotate(5deg) translateY(-5px); } }
+  @media (prefers-reduced-motion: reduce) { .balloon { animation: none; } }
+  .gift { font-size: 40px; line-height: 56px; }
+  .corner { position: fixed; right: 8px; bottom: 6px; font-size: 12px; line-height: 16px; opacity: .7; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Happy 19th birthday, Krishty!</h1>
+  <p>Hi, it’s Piyush.. We’ve talked for about five minutes total ig.. so I’m not going to pretend I know your favourite anything.</p>
+  <p>But I know it’s your birthday, and a plain “hbd” is just too lazy... And you deserver little more. So I made you this small page instead. It takes took a 5 minute too..</p>
+  <p>I hope today is a good one, with nice food, people you like and at least one thing that makes you laugh.</p>
+  <p>And for the year of being 19, I hope your plans work out great, the boring days become fewer and you get some good surprises(like this one).</p>
+  <p>No need to write a reply though. Happy birthday!!!</p>
+  <p></p>
+
+  <button type="button" id="cake">
+    <span class="flame"></span><span class="candle"></span><span class="cake"></span>
+    <span id="hint" aria-live="polite">first, make a wish and tap the cake</span>
+  </button>
+
+  <section id="s2" hidden>
+    <h2>Now pop all the balloons</h2>
+    <div class="row" id="balloons">
+      <button type="button" class="balloon" style="--c:#e8707c" data-w="have"></button>
+      <button type="button" class="balloon" style="--c:#f2b23e" data-w="a"></button>
+      <button type="button" class="balloon" style="--c:#5aa9a0" data-w="great"></button>
+      <button type="button" class="balloon" style="--c:#7d8fd6" data-w="year"></button>
+    </div>
+  </section>
+
+  <section id="s3" hidden>
+    <h2>Last one, pick a gift</h2>
+    <div class="row" id="gifts">
+      <button type="button" class="gift" data-g="one slice of cake with zero calories. (Imaginary, sorry.)">🎁</button>
+      <button type="button" class="gift" data-g="one free day where nobody asks you to do anything.">🎁</button>
+      <button type="button" class="gift" data-g="good luck for the next thing you’re nervous about.">🎁</button>
+    </div>
+    <p id="gift" aria-live="polite"></p>
+    <small class="corner">all three gifts are for u...</small>
+  </section>
+</main>
+<script>
+  const $ = id => document.getElementById(id);
+  $('balloons').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-label', 'balloon ' + (i + 1)));
+  $('cake').addEventListener('click', () => {
+    $('cake').classList.add('out');
+    $('hint').textContent = 'nice. hope it comes true :)';
+    $('s2').hidden = false;
+  });
+  $('balloons').addEventListener('click', e => {
+    const b = e.target.closest('.balloon');
+    if (!b) return;
+    b.classList.add('popped');
+    b.textContent = b.dataset.w;
+    b.removeAttribute('aria-label');
+    if (!$('balloons').querySelector('.balloon:not(.popped)')) $('s3').hidden = false;
+  });
+  $('gifts').addEventListener('click', e => {
+    const g = e.target.closest('.gift');
+    if (g) $('gift').textContent = 'You got: ' + g.dataset.g;
+  });
+</script>
+</body>
+</html>
